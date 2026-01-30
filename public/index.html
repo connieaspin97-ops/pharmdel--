@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmDel System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar { background: linear-gradient(180deg, #1e3a5f 0%, #0f2744 100%); }
+        .nav-item { transition: all 0.2s; }
+        .nav-item:hover { background: rgba(255,255,255,0.1); }
+        .nav-item.active { background: rgba(59, 130, 246, 0.3); border-left: 3px solid #3b82f6; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        
+        /* Driver App Styles */
+        .driver-app { display: none; }
+        .driver-app.active { display: block; }
+        .branch-portal { display: block; }
+        .branch-portal.hidden { display: none; }
+        .driver-tab { transition: all 0.2s; }
+        .driver-tab.active { color: #14b8a6; border-bottom: 2px solid #14b8a6; }
+        .delivery-option { transition: all 0.15s; }
+        .delivery-option:hover { border-color: #14b8a6; }
+        .delivery-option.selected { border-color: #14b8a6; background: #f0fdfa; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Top Header Bar -->
+    <header class="bg-slate-800 text-white px-6 py-3 flex items-center justify-between">
+        <span class="font-semibold">PharmDel System Wireframe</span>
+        <div class="flex items-center gap-3">
+            <button onclick="showBranchPortal()" id="btn-branch" class="bg-teal-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2">🏪 Branch Portal</button>
+            <button onclick="showDriverApp()" id="btn-driver" class="bg-slate-600 hover:bg-slate-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2">🚗 Driver App</button>
+            <button class="bg-slate-600 hover:bg-slate-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium flex items-center gap-2">📍 Patient Tracking</button>
+        </div>
+    </header>
+
+    <!-- ==================== BRANCH PORTAL ==================== -->
+    <div id="branchPortal" class="branch-portal flex" style="min-height: calc(100vh - 52px);">
+        <!-- Sidebar -->
+        <aside class="sidebar w-52 flex flex-col text-white">
+            <div class="p-4 flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center font-bold">P</div>
+                <span class="font-bold text-lg">PharmDel</span>
+            </div>
+            
+            <nav class="flex-1 py-2">
+                <a href="#" onclick="showPage('dashboard')" class="nav-item active flex items-center gap-3 px-4 py-2.5 text-white" id="nav-dashboard">
+                    <span>📊</span> Dashboard
+                </a>
+                <a href="#" onclick="showPage('orders')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-orders">
+                    <span>📦</span> Orders
+                </a>
+                <a href="#" onclick="showPage('newDelivery')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-newDelivery">
+                    <span>➕</span> New Delivery
+                </a>
+                <a href="#" onclick="showPage('patients')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-patients">
+                    <span>👥</span> Patients
+                </a>
+                <a href="#" onclick="showPage('drivers')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-drivers">
+                    <span>🚗</span> Drivers
+                </a>
+                <a href="#" onclick="showPage('routes')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-routes">
+                    <span>🗺️</span> Today's Routes
+                </a>
+                <a href="#" onclick="showPage('reports')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-reports">
+                    <span>📈</span> Reports
+                </a>
+                <a href="#" onclick="showPage('warehouse')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-warehouse">
+                    <span>🏭</span> Warehouse
+                </a>
+                <a href="#" onclick="showPage('settings')" class="nav-item flex items-center gap-3 px-4 py-2.5 text-gray-300" id="nav-settings">
+                    <span>⚙️</span> Settings
+                </a>
+            </nav>
+            
+            <div class="p-4 text-xs text-gray-400">
+                <span class="cursor-pointer">◀ Collapse</span>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white border-b px-6 py-3 flex items-center justify-between">
+                <div></div>
+                <div class="flex items-center gap-3">
+                    <span class="bg-green-500 text-white text-xs px-2 py-1 rounded font-medium">FVM41</span>
+                    <span class="bg-gray-600 text-white text-xs px-2 py-1 rounded font-medium">P-0049</span>
+                    <div class="relative">
+                        <span class="text-xl">🔔</span>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center">2</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page: Dashboard -->
+            <div id="page-dashboard" class="p-6">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6">Dashboard</h1>
+                
+                <div class="grid grid-cols-4 gap-4 mb-6">
+                    <div class="card p-4 text-center cursor-pointer hover:shadow-md" onclick="showPage('orders')">
+                        <div class="text-4xl font-bold text-blue-600">22</div>
+                        <div class="text-sm text-gray-500">Today's Orders</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-4xl font-bold text-green-600">14</div>
+                        <div class="text-sm text-gray-500">Delivered</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-4xl font-bold text-orange-500">4</div>
+                        <div class="text-sm text-gray-500">Out for Delivery</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-4xl font-bold text-red-500">1</div>
+                        <div class="text-sm text-gray-500">Failed</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="card p-4 cursor-pointer hover:shadow-md" onclick="showPage('patients')">
+                        <h3 class="text-gray-500 text-sm mb-2">Total Patients</h3>
+                        <div class="text-3xl font-bold text-gray-800">847</div>
+                        <div class="text-sm text-green-500 mt-1">+12 this week</div>
+                    </div>
+                    <div class="card p-4 cursor-pointer hover:shadow-md" onclick="showPage('drivers')">
+                        <h3 class="text-gray-500 text-sm mb-2">Active Drivers</h3>
+                        <div class="text-3xl font-bold text-gray-800">2</div>
+                        <div class="text-sm text-gray-500 mt-1">1 on route, 1 at pharmacy</div>
+                    </div>
+                    <div class="card p-4 cursor-pointer hover:shadow-md" onclick="showPage('reports')">
+                        <h3 class="text-gray-500 text-sm mb-2">Delivery Success Rate</h3>
+                        <div class="text-3xl font-bold text-green-600">94.2%</div>
+                        <div class="text-sm text-green-500 mt-1">↑ 2.1% vs last week</div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div class="card p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg">Today's Routes</h3>
+                            <a href="#" onclick="showPage('routes')" class="text-blue-500 text-sm">View All →</a>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">First Run</span>
+                                        <span class="font-medium">Mike Brown</span>
+                                    </div>
+                                    <div class="text-sm text-gray-500 mt-1">8/12 delivered • Est. 12:15 PM</div>
+                                </div>
+                                <span class="text-green-600 font-medium text-sm">On Track</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">Second Run</span>
+                                        <span class="font-medium">Sarah Jones</span>
+                                    </div>
+                                    <div class="text-sm text-gray-500 mt-1">0/10 delivered • Starts 12:00 PM</div>
+                                </div>
+                                <span class="text-gray-500 font-medium text-sm">Not Started</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4">
+                        <h3 class="font-semibold text-lg mb-4">⚠️ Alerts</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg">
+                                <span>⚠️</span>
+                                <div>
+                                    <p class="font-medium text-sm">2 patients near threshold</p>
+                                    <p class="text-xs text-gray-500">Mr Wilson (2/3), Mrs Peters (2/3)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                                <span>📋</span>
+                                <div>
+                                    <p class="font-medium text-sm">1 patient 3x weekly</p>
+                                    <p class="text-xs text-gray-500">Ms Clarke - review recommended</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-red-50 rounded-lg">
+                                <span>🕐</span>
+                                <div>
+                                    <p class="font-medium text-sm">1 overdue delivery</p>
+                                    <p class="text-xs text-gray-500">Mr Davies - 2 days overdue</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Orders -->
+            <div id="page-orders" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Orders</h1>
+                    <button onclick="showPage('newDelivery')" class="bg-teal-500 text-white px-4 py-2 rounded-lg font-medium">+ New Delivery</button>
+                </div>
+                
+                <div class="flex items-center gap-3 mb-4">
+                    <select class="px-4 py-2 border rounded-lg bg-white">
+                        <option>All Status</option>
+                        <option>Out for Delivery</option>
+                        <option>Delivered</option>
+                        <option>Failed</option>
+                    </select>
+                    <select class="px-4 py-2 border rounded-lg bg-white">
+                        <option>All Routes</option>
+                        <option>First Run</option>
+                        <option>Second Run</option>
+                    </select>
+                    <div class="card p-2 flex items-center gap-2">
+                        <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm font-medium">Today</button>
+                        <input type="date" class="px-2 py-1 border rounded text-sm">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-5 gap-3 mb-6">
+                    <div class="card p-3 text-center border-2 border-blue-200 bg-blue-50">
+                        <div class="text-2xl font-bold text-blue-600">22</div>
+                        <div class="text-xs text-gray-500">Total</div>
+                    </div>
+                    <div class="card p-3 text-center">
+                        <div class="text-2xl font-bold text-green-600">14</div>
+                        <div class="text-xs text-gray-500">Delivered</div>
+                    </div>
+                    <div class="card p-3 text-center">
+                        <div class="text-2xl font-bold text-orange-500">4</div>
+                        <div class="text-xs text-gray-500">Out</div>
+                    </div>
+                    <div class="card p-3 text-center">
+                        <div class="text-2xl font-bold text-red-500">1</div>
+                        <div class="text-xs text-gray-500">Failed</div>
+                    </div>
+                    <div class="card p-3 text-center">
+                        <div class="text-sm"><span class="text-purple-600 font-semibold">3</span> C.D.</div>
+                        <div class="text-sm"><span class="text-cyan-600 font-semibold">4</span> ❄️</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="card p-4 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-gray-400 text-sm">ORD-4521</span>
+                                </div>
+                                <h3 class="font-semibold text-blue-600">Mrs Sarah Thompson</h3>
+                                <p class="text-gray-500 text-sm">23 Chapel Lane, Leeds LS6 2AB</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">First Run</span>
+                                    <span class="text-gray-500 text-sm">3 items • 2 bags</span>
+                                </div>
+                            </div>
+                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-sm font-medium">Out for Delivery</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-gray-400 text-sm">ORD-4520</span>
+                                    <span class="bg-yellow-100 text-yellow-700 text-xs px-2 py-0.5 rounded">⚠️ Antibiotic</span>
+                                </div>
+                                <h3 class="font-semibold text-blue-600">Mr James Wilson</h3>
+                                <p class="text-gray-500 text-sm">45 Oak Street, Leeds LS6 3CD</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">First Run</span>
+                                    <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded font-medium">C.D.</span>
+                                    <span class="text-gray-500 text-sm">2 items</span>
+                                </div>
+                            </div>
+                            <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-lg text-sm font-medium">Out for Delivery</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 bg-green-50 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <span class="text-gray-400 text-sm">ORD-4519</span>
+                                <h3 class="font-semibold text-blue-600">Ms Emily Clarke</h3>
+                                <p class="text-gray-500 text-sm">12 Park View, Leeds LS6 1EF</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">First Run</span>
+                                    <span class="text-gray-500 text-sm">1 item</span>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-sm font-medium">✓ Delivered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: New Delivery -->
+            <div id="page-newDelivery" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6">New Delivery Order</h1>
+                
+                <div class="card p-6 max-w-3xl">
+                    <h2 class="text-lg font-semibold mb-4">Patient</h2>
+                    <div class="mb-6">
+                        <input type="text" placeholder="Search by name, NHS number, postcode..." class="w-full px-4 py-3 border rounded-lg">
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">ST</div>
+                            <div>
+                                <h3 class="font-semibold">Mrs Sarah Thompson</h3>
+                                <p class="text-gray-600 text-sm">NHS: 4851236974 • 23 Chapel Lane, Leeds LS6 2AB</p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded">🔄 Repeat Patient</span>
+                                    <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded">📅 Prefers Wednesday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold mb-4">Delivery Type</h2>
+                    <div class="flex gap-4 mb-6">
+                        <label class="flex-1 p-4 border-2 rounded-lg cursor-pointer hover:border-teal-500">
+                            <input type="radio" name="type" class="mr-2"> One-Off
+                        </label>
+                        <label class="flex-1 p-4 border-2 border-teal-500 bg-teal-50 rounded-lg cursor-pointer">
+                            <input type="radio" name="type" checked class="mr-2"> Repeat
+                        </label>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Delivery Date</label>
+                            <input type="date" class="w-full px-4 py-3 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Preferred Day</label>
+                            <select class="w-full px-4 py-3 border rounded-lg">
+                                <option>No preference</option>
+                                <option selected>Wednesday</option>
+                                <option>Friday</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Route</label>
+                            <select class="w-full px-4 py-3 border rounded-lg">
+                                <option>First Run (9am - 12pm)</option>
+                                <option>Second Run (12pm - 3pm)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Number of Bags</label>
+                            <input type="number" value="2" class="w-full px-4 py-3 border rounded-lg">
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold mb-4">Items</h2>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span>Metformin 500mg x 56 tablets</span>
+                            <button class="text-red-500 text-sm">Remove</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center gap-2">
+                                <span>Insulin Glargine 100units/ml</span>
+                                <span class="bg-cyan-100 text-cyan-700 text-xs px-2 py-0.5 rounded">❄️ Fridge</span>
+                            </div>
+                            <button class="text-red-500 text-sm">Remove</button>
+                        </div>
+                    </div>
+                    <button class="text-blue-500 font-medium mb-6">+ Add Item</button>
+                    
+                    <button class="w-full bg-teal-500 text-white py-4 rounded-lg font-semibold text-lg">Create Delivery</button>
+                </div>
+            </div>
+            
+            <!-- Page: Patients -->
+            <div id="page-patients" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Patients</h1>
+                    <button class="bg-teal-500 text-white px-4 py-2 rounded-lg font-medium">+ Add Patient</button>
+                </div>
+                
+                <div class="flex items-center gap-3 mb-4">
+                    <input type="text" placeholder="Search patients..." class="flex-1 px-4 py-2 border rounded-lg">
+                </div>
+                
+                <p class="text-gray-600 mb-4">Total: <strong class="text-blue-600">847</strong> patients</p>
+                
+                <div class="space-y-3">
+                    <div class="card p-4 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="font-semibold text-blue-600">Mrs Sarah Thompson</h3>
+                                <p class="text-gray-500 text-sm">NHS: 4851236974 • 23 Chapel Lane, Leeds</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Weekly</span>
+                                    <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">📅 Wednesday</span>
+                                </div>
+                            </div>
+                            <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm">New Order</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 bg-yellow-50 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-semibold text-blue-600">Mr James Wilson</h3>
+                                    <span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded font-medium">⚠️ 2 missed</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">NHS: 7412589632 • 45 Oak Street, Leeds</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">Monthly</span>
+                                    <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded">📅 Friday</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm">New Order</button>
+                                <button class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm">Text Patient</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4 bg-purple-50 hover:shadow-md cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-semibold text-blue-600">Ms Emily Clarke</h3>
+                                    <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded font-medium">3x/week</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">NHS: 9632587410 • 12 Park View, Leeds</p>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded">3x Weekly</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button class="bg-teal-500 text-white px-4 py-2 rounded-lg text-sm">New Order</button>
+                                <button class="bg-purple-500 text-white px-4 py-2 rounded-lg text-sm">Review</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Drivers -->
+            <div id="page-drivers" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Drivers</h1>
+                    <button class="bg-teal-500 text-white px-4 py-2 rounded-lg font-medium">+ Add Driver</button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">MB</div>
+                                <div>
+                                    <h3 class="font-semibold">Mike Brown</h3>
+                                    <p class="text-gray-500 text-sm">Vauxhall Corsa • DL72 YJU</p>
+                                </div>
+                            </div>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-sm font-medium">On Route</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="bg-green-500 text-white px-2 py-0.5 rounded text-xs">First Run</span>
+                                <span><strong>8</strong>/12 <span class="text-red-500">(1 failed)</span></span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-green-500 h-2 rounded-full" style="width: 66%"></div>
+                            </div>
+                            <div class="text-xs text-gray-500 mt-2">Est. finish: 12:15 PM</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-red-500 text-white py-2 rounded-lg text-sm font-medium">📍 Track</button>
+                            <button class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg text-sm font-medium">📞 Call</button>
+                            <button class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg text-sm font-medium" onclick="showDriverModal()">🚗 Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">SJ</div>
+                                <div>
+                                    <h3 class="font-semibold">Sarah Jones</h3>
+                                    <p class="text-gray-500 text-sm">Ford Fiesta • HV70 XAL</p>
+                                </div>
+                            </div>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-sm font-medium">At Pharmacy</span>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="bg-orange-500 text-white px-2 py-0.5 rounded text-xs">Second Run</span>
+                                <span><strong>0</strong>/10</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2"></div>
+                            <div class="text-xs text-gray-500 mt-2">Starts: 12:00 PM</div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-gray-300 text-gray-500 py-2 rounded-lg text-sm font-medium" disabled>📍 Track</button>
+                            <button class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg text-sm font-medium">📞 Call</button>
+                            <button class="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg text-sm font-medium">🚗 Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Routes -->
+            <div id="page-routes" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6">Today's Routes</h1>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card p-4">
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">First Run</h3>
+                                    <p class="text-green-100 text-sm">9:00 AM - 12:00 PM</p>
+                                </div>
+                                <span class="bg-white/20 px-2 py-1 rounded text-sm">Mike Brown</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>8 of 12 delivered</span>
+                            <span class="text-green-600 font-medium">On Track</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-green-500 h-2 rounded-full" style="width: 66%"></div>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-3 mb-4">
+                            <div class="text-sm font-medium text-green-700">📍 Current Stop</div>
+                            <div class="text-sm mt-1">45 Oak Street, Leeds LS6 3CD</div>
+                            <div class="text-xs text-gray-500">Mr James Wilson • ETA 2 min</div>
+                        </div>
+                        <button class="w-full bg-green-500 text-white py-3 rounded-lg font-medium">View on Map</button>
+                    </div>
+                    
+                    <div class="card p-4">
+                        <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-lg p-4 mb-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-bold text-lg">Second Run</h3>
+                                    <p class="text-orange-100 text-sm">12:00 PM - 3:00 PM</p>
+                                </div>
+                                <span class="bg-white/20 px-2 py-1 rounded text-sm">Sarah Jones</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>0 of 10 delivered</span>
+                            <span class="text-gray-500 font-medium">Not Started</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4"></div>
+                        <button class="w-full bg-orange-500 text-white py-3 rounded-lg font-medium">View Route</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Reports -->
+            <div id="page-reports" class="p-6 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-gray-800">Reports</h1>
+                    <div class="flex gap-2">
+                        <select class="px-4 py-2 border rounded-lg bg-white">
+                            <option>This Week</option>
+                            <option>Last Week</option>
+                            <option>This Month</option>
+                        </select>
+                        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg">Export</button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-4 gap-4 mb-6">
+                    <div class="card p-4 text-center">
+                        <div class="text-3xl font-bold text-green-600">94.2%</div>
+                        <div class="text-sm text-gray-500">Success Rate</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-3xl font-bold text-blue-600">8</div>
+                        <div class="text-sm text-gray-500">Avg Min/Drop</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-3xl font-bold text-orange-500">180.1</div>
+                        <div class="text-sm text-gray-500">Total Miles</div>
+                    </div>
+                    <div class="card p-4 text-center">
+                        <div class="text-3xl font-bold text-gray-800">81</div>
+                        <div class="text-sm text-gray-500">Total Orders</div>
+                    </div>
+                </div>
+                
+                <div class="card p-4">
+                    <h3 class="font-semibold text-lg mb-4">Weekly Summary</h3>
+                    <table class="w-full">
+                        <thead>
+                            <tr class="text-gray-500 text-sm border-b">
+                                <th class="text-left py-2"></th>
+                                <th class="text-center py-2">Mon</th>
+                                <th class="text-center py-2">Tue</th>
+                                <th class="text-center py-2">Wed</th>
+                                <th class="text-center py-2">Thu</th>
+                                <th class="text-center py-2">Fri</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="py-2 font-medium">Orders</td>
+                                <td class="text-center">18</td>
+                                <td class="text-center">22</td>
+                                <td class="text-center">19</td>
+                                <td class="text-center">22</td>
+                                <td class="text-center text-gray-400">-</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-medium">Delivered</td>
+                                <td class="text-center text-green-600">17</td>
+                                <td class="text-center text-green-600">21</td>
+                                <td class="text-center text-green-600">18</td>
+                                <td class="text-center text-green-600">14</td>
+                                <td class="text-center text-gray-400">-</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="py-2 font-medium">Failed</td>
+                                <td class="text-center text-red-500">1</td>
+                                <td class="text-center text-red-500">1</td>
+                                <td class="text-center text-red-500">1</td>
+                                <td class="text-center">0</td>
+                                <td class="text-center text-gray-400">-</td>
+                            </tr>
+                            <tr class="bg-blue-50">
+                                <td class="py-2 font-medium">Miles</td>
+                                <td class="text-center font-semibold">42.3</td>
+                                <td class="text-center font-semibold">51.7</td>
+                                <td class="text-center font-semibold">38.9</td>
+                                <td class="text-center font-semibold">47.2</td>
+                                <td class="text-center text-gray-400">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Page: Warehouse -->
+            <div id="page-warehouse" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">Warehouse Patients</h1>
+                <p class="text-gray-500 mb-4">Patients outside delivery radius (>10 miles)</p>
+                
+                <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-4">
+                    <p class="text-orange-800"><strong>ℹ️</strong> Patients beyond 10 miles are auto-moved here for warehouse delivery.</p>
+                </div>
+                
+                <p class="text-gray-600 mb-4">Total: <strong class="text-orange-600">23</strong></p>
+                
+                <div class="space-y-3">
+                    <div class="card p-4">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-semibold text-blue-600">Mrs Patricia Green</h3>
+                                    <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">12.4 mi</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">45 Rural Lane, Wetherby LS22 4AB</p>
+                            </div>
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">Schedule</button>
+                        </div>
+                    </div>
+                    <div class="card p-4">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-semibold text-blue-600">Mr Geoffrey Adams</h3>
+                                    <span class="bg-orange-100 text-orange-700 text-xs px-2 py-1 rounded">15.2 mi</span>
+                                </div>
+                                <p class="text-gray-600 text-sm">12 Country Road, Harrogate HG2 7CD</p>
+                            </div>
+                            <button class="bg-orange-500 text-white px-4 py-2 rounded-lg">Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Settings -->
+            <div id="page-settings" class="p-6 hidden">
+                <h1 class="text-2xl font-bold text-gray-800 mb-6">Settings</h1>
+                
+                <div class="card p-6 max-w-3xl">
+                    <h2 class="text-lg font-semibold mb-4">Branch Information</h2>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Branch Name</label>
+                            <input type="text" value="Allied Pharmacy Meanwood" class="w-full px-4 py-3 border rounded-lg bg-gray-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-500 mb-1">Manager</label>
+                            <input type="text" value="Rafi" class="w-full px-4 py-3 border rounded-lg bg-gray-50">
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold mb-4">📱 Patient Notifications</h2>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                        <p class="text-blue-800 text-sm"><strong>Single SMS</strong> with ETA and portal link. Patient can track, mark "not in", view missed deliveries.</p>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold mb-4">⚠️ Failed Delivery Policy</h2>
+                    <div class="mb-4">
+                        <label class="block text-sm text-gray-500 mb-1">Threshold</label>
+                        <select class="w-full px-4 py-3 border rounded-lg">
+                            <option>2 attempts</option>
+                            <option selected>3 attempts</option>
+                            <option>4 attempts</option>
+                        </select>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                        <p class="text-red-800">After <strong>3 failed attempts</strong>, patient must collect from pharmacy.</p>
+                    </div>
+                    
+                    <h2 class="text-lg font-semibold mb-4">📍 Delivery Radius</h2>
+                    <div class="flex items-center gap-3 mb-6">
+                        <input type="number" value="10" class="w-24 px-4 py-3 border rounded-lg text-center font-medium">
+                        <span class="text-gray-600">miles (patients beyond auto-move to Warehouse)</span>
+                    </div>
+                    
+                    <button class="w-full bg-teal-500 text-white py-4 rounded-lg font-semibold text-lg">Save Changes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- ==================== DRIVER APP ==================== -->
+    <div id="driverApp" class="driver-app bg-gray-100" style="min-height: calc(100vh - 52px);">
+        <div class="max-w-md mx-auto bg-white min-h-screen shadow-xl">
+            <!-- Driver Header -->
+            <div class="bg-gradient-to-r from-teal-500 to-teal-600 text-white p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold">MB</div>
+                        <div>
+                            <h2 class="font-semibold">Mike Brown</h2>
+                            <p class="text-teal-100 text-xs">First Run • Allied Meanwood</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold">4/12</div>
+                        <div class="text-teal-100 text-xs">Deliveries</div>
+                    </div>
+                </div>
+                <div class="bg-white/20 rounded-lg p-2">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span>Progress</span>
+                        <span>33%</span>
+                    </div>
+                    <div class="w-full bg-white/30 rounded-full h-2">
+                        <div class="bg-white h-2 rounded-full" style="width: 33%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex border-b">
+                <button onclick="showDriverTab('current')" id="tab-current" class="driver-tab active flex-1 py-3 text-center text-sm font-medium">Current</button>
+                <button onclick="showDriverTab('routeList')" id="tab-routeList" class="driver-tab flex-1 py-3 text-center text-sm font-medium text-gray-500">Route List</button>
+                <button onclick="showDriverTab('completed')" id="tab-completed" class="driver-tab flex-1 py-3 text-center text-sm font-medium text-gray-500">Completed</button>
+            </div>
+            
+            <!-- Tab: Current -->
+            <div id="driver-current" class="driver-tab-content p-4">
+                <div class="border rounded-xl p-4 mb-4">
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-teal-500 text-white text-xs px-3 py-1 rounded-full font-medium">Stop 4 of 12</span>
+                        <span class="text-teal-600 font-semibold">ETA: 2 mins</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-2">Mr Robert Davies</h3>
+                    
+                    <div class="space-y-2 text-sm text-gray-600 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-red-500">📍</span>
+                            <span>78 Green Lane, Leeds LS6 4GH</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span>📞</span>
+                            <a href="tel:01134567890" class="text-blue-600 font-medium">01134567890</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="bg-cyan-100 text-cyan-700 text-xs px-2 py-1 rounded flex items-center gap-1">❄️ Fridge Item</span>
+                        <span class="text-gray-500 text-sm">2 bags</span>
+                    </div>
+                    
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                        <p class="text-yellow-800 text-sm">⚠️ Note: Ring doorbell twice, patient is hard of hearing</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <button onclick="openNavigation()" class="bg-teal-500 text-white py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                        🧭 Navigate
+                    </button>
+                    <a href="tel:01134567890" class="bg-white border-2 border-gray-200 py-3 rounded-xl font-medium flex items-center justify-center gap-2 text-gray-700">
+                        📞 Call Patient
+                    </a>
+                </div>
+                
+                <button onclick="showConfirmDelivery()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 mb-3">
+                    ✓ Mark as Delivered
+                </button>
+                
+                <button onclick="showUnableToDeliver()" class="w-full bg-white border-2 border-red-200 text-red-500 py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                    ✕ Unable to Deliver
+                </button>
+                
+                <div class="mt-6 pt-4 border-t">
+                    <p class="text-gray-400 text-xs uppercase tracking-wide mb-2">Next Up</p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-medium">Mrs Linda Brown</h4>
+                            <p class="text-gray-500 text-sm">56 Hill Road, LS6 5IJ</p>
+                        </div>
+                        <span class="bg-purple-100 text-purple-700 text-xs px-2 py-1 rounded font-medium">C.D.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab: Route List -->
+            <div id="driver-routeList" class="driver-tab-content p-4 hidden">
+                <p class="text-gray-500 text-sm mb-4">Your optimised route for today</p>
+                
+                <div class="space-y-2">
+                    <!-- Completed -->
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg opacity-60">
+                        <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-500 line-through">Ms Emily Clarke</p>
+                            <p class="text-xs text-gray-400">12 Park View • Delivered 9:52 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg opacity-60">
+                        <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-500 line-through">Mrs Sarah Thompson</p>
+                            <p class="text-xs text-gray-400">23 Chapel Lane • Delivered 9:38 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg opacity-60">
+                        <div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm">✓</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <p class="font-medium text-gray-500 line-through">Mr James Wilson</p>
+                                <span class="bg-red-100 text-red-600 text-xs px-1.5 py-0.5 rounded">Text</span>
+                            </div>
+                            <p class="text-xs text-gray-400">45 Oak Street • Delivered 9:21 AM</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Current -->
+                    <div class="flex items-center gap-3 p-3 bg-teal-50 border-2 border-teal-500 rounded-lg">
+                        <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center text-white text-sm font-bold">4</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <p class="font-semibold">Mr Robert Davies</p>
+                                <span class="bg-cyan-100 text-cyan-600 text-xs px-1.5 py-0.5 rounded">❄️</span>
+                            </div>
+                            <p class="text-xs text-teal-600 font-medium">78 Green Lane • NOW</p>
+                        </div>
+                        <span class="text-teal-500">▶</span>
+                    </div>
+                    
+                    <!-- Upcoming -->
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold">5</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <p class="font-medium">Mrs Linda Brown</p>
+                                <span class="bg-purple-100 text-purple-600 text-xs px-1.5 py-0.5 rounded font-medium">C.D.</span>
+                            </div>
+                            <p class="text-xs text-gray-500">56 Hill Road • ETA 10:05 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold">6</div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2">
+                                <p class="font-medium">Mr David Smith</p>
+                                <span class="bg-yellow-100 text-yellow-600 text-xs px-1.5 py-0.5 rounded">⚠️ Antibiotic</span>
+                            </div>
+                            <p class="text-xs text-gray-500">34 Valley Close • ETA 10:18 AM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 p-3 bg-white rounded-lg border">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-bold">7</div>
+                        <div class="flex-1">
+                            <p class="font-medium">Mrs Patricia Green</p>
+                            <p class="text-xs text-gray-500">22 High Street • ETA 10:30 AM</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center text-gray-400 text-sm py-2">+ 5 more stops</p>
+                    
+                    <!-- Return to Pharmacy -->
+                    <div class="flex items-center gap-3 p-3 bg-teal-50 rounded-lg border border-teal-200">
+                        <div class="w-8 h-8 bg-teal-500 rounded-full flex items-center justify-center text-white text-sm">🏥</div>
+                        <div class="flex-1">
+                            <p class="font-medium text-teal-700">Return to Pharmacy</p>
+                            <p class="text-xs text-gray-500">Est. arrival: 11:15 AM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab: Completed -->
+            <div id="driver-completed" class="driver-tab-content p-4 hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <p class="text-gray-600">3 deliveries completed</p>
+                    <span class="text-green-600 font-semibold">100% success</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-semibold">Ms Emily Clarke</h4>
+                                <p class="text-gray-500 text-sm">12 Park View, LS6 1EF</p>
+                            </div>
+                            <span class="text-teal-600 font-medium text-sm">9:52 AM</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded flex items-center gap-1">✓ Delivered to patient</span>
+                            <span class="text-gray-500 text-xs">Signed</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-semibold">Mrs Sarah Thompson</h4>
+                                    <span class="bg-cyan-100 text-cyan-600 text-xs px-1.5 py-0.5 rounded">❄️</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">23 Chapel Lane, LS6 2AB</p>
+                            </div>
+                            <span class="text-teal-600 font-medium text-sm">9:38 AM</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded flex items-center gap-1">✓ Left with neighbour</span>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded flex items-center gap-1">📷 Photo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-semibold">Mr James Wilson</h4>
+                                    <span class="bg-purple-100 text-purple-600 text-xs px-1.5 py-0.5 rounded font-medium">C.D.</span>
+                                </div>
+                                <p class="text-gray-500 text-sm">45 Oak Street, LS6 3CD</p>
+                            </div>
+                            <span class="text-teal-600 font-medium text-sm">9:21 AM</span>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded flex items-center gap-1">✓ Delivered to patient</span>
+                            <span class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded flex items-center gap-1">🪪 ID Verified</span>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded flex items-center gap-1">✍️ Signed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-0 right-0 bg-white border-t max-w-md mx-auto">
+                <div class="flex justify-around py-2">
+                    <button class="flex flex-col items-center py-2 px-4 text-teal-600">
+                        <span class="text-xl">🚗</span>
+                        <span class="text-xs font-medium">Deliveries</span>
+                    </button>
+                    <button onclick="openNavigation()" class="flex flex-col items-center py-2 px-4 text-gray-400">
+                        <span class="text-xl">🗺️</span>
+                        <span class="text-xs">Map</span>
+                    </button>
+                    <button class="flex flex-col items-center py-2 px-4 text-gray-400">
+                        <span class="text-xl">📷</span>
+                        <span class="text-xs">Scan</span>
+                    </button>
+                    <button class="flex flex-col items-center py-2 px-4 text-gray-400">
+                        <span class="text-xl">👤</span>
+                        <span class="text-xs">Profile</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Spacer for bottom nav -->
+            <div class="h-20"></div>
+        </div>
+    </div>
+    
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Driver Modal -->
+    <div id="driverModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
+            <div class="flex justify-between mb-4">
+                <h3 class="text-xl font-bold">Driver Details</h3>
+                <button onclick="closeDriverModal()" class="text-gray-400">✕</button>
+            </div>
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl">MB</div>
+                <div>
+                    <h4 class="font-semibold text-lg">Mike Brown</h4>
+                    <p class="text-blue-500">📞 07700123456</p>
+                </div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 space-y-2 mb-4">
+                <h5 class="font-medium">Vehicle</h5>
+                <p>Vauxhall Corsa • DL72 YJU • Silver</p>
+                <p>MOT: <span class="text-green-600">15/08/2026</span></p>
+                <p>Insurance: <span class="text-green-600">Valid</span></p>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-4 space-y-2">
+                <h5 class="font-medium">Documents</h5>
+                <p>DBS: <span class="text-green-600">Valid</span></p>
+                <p>Licence: <span class="text-green-600">Valid until 2030</span></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confirm Delivery Modal -->
+    <div id="confirmDeliveryModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="text-center mb-6">
+                    <div class="text-4xl mb-2">📦</div>
+                    <h3 class="text-xl font-bold">Confirm Delivery</h3>
+                    <p class="text-gray-500">Mr Robert Davies</p>
+                </div>
+                
+                <div class="mb-6">
+                    <p class="text-sm text-gray-600 mb-3">Delivered to:</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectDeliveryOption(this, 'patient')" class="delivery-option selected border-2 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-1">👤</div>
+                            <div class="font-medium">Patient</div>
+                        </button>
+                        <button onclick="selectDeliveryOption(this, 'neighbour')" class="delivery-option border-2 rounded-xl p-4 text-center">
+                            <div class="text-2xl mb-1">🏠</div>
+                            <div class="font-medium">Neighbour</div>
+                        </button>
+                        <button onclick="selectDeliveryOption(this, 'safeplace')" class="delivery-option border-2 rounded-xl p-4 text-center col-span-2">
+                            <div class="text-2xl mb-1">📦</div>
+                            <div class="font-medium">Safe Place</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 mb-6 text-center">
+                    <div class="text-3xl mb-2">📷</div>
+                    <h4 class="font-semibold mb-1">Take Photo Proof</h4>
+                    <p class="text-gray-500 text-sm mb-3">Required for all deliveries</p>
+                    <button onclick="takePhoto()" class="bg-teal-500 text-white px-6 py-2 rounded-lg font-medium">Open Camera</button>
+                    <p id="photoTimestamp" class="text-xs text-gray-400 mt-2 hidden"></p>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold">Signature</h4>
+                        <span id="signatureRequired" class="text-xs text-gray-500">Optional for patient delivery</span>
+                    </div>
+                    <div class="border-2 border-gray-200 rounded-xl p-8 text-center">
+                        <p class="text-gray-400">Tap to capture signature</p>
+                    </div>
+                </div>
+                
+                <button onclick="confirmDelivery()" id="confirmDeliveryBtn" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold text-lg flex items-center justify-center gap-2 opacity-50" disabled>
+                    ✓ Confirm Delivery
+                </button>
+                
+                <button onclick="closeConfirmDelivery()" class="w-full text-gray-500 py-3 mt-2">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Unable to Deliver Modal -->
+    <div id="unableToDeliverModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4">
+            <div class="text-center mb-6">
+                <div class="text-4xl mb-2">❌</div>
+                <h3 class="text-xl font-bold">Unable to Deliver</h3>
+                <p class="text-gray-500">Mr Robert Davies</p>
+            </div>
+            
+            <div class="space-y-3 mb-6">
+                <button class="w-full border-2 rounded-xl p-4 text-left hover:border-red-500 hover:bg-red-50">
+                    <div class="font-medium">No answer</div>
+                    <div class="text-sm text-gray-500">Patient was not home</div>
+                </button>
+                <button class="w-full border-2 rounded-xl p-4 text-left hover:border-red-500 hover:bg-red-50">
+                    <div class="font-medium">Refused delivery</div>
+                    <div class="text-sm text-gray-500">Patient declined to accept</div>
+                </button>
+                <button class="w-full border-2 rounded-xl p-4 text-left hover:border-red-500 hover:bg-red-50">
+                    <div class="font-medium">Address not found</div>
+                    <div class="text-sm text-gray-500">Could not locate address</div>
+                </button>
+                <button class="w-full border-2 rounded-xl p-4 text-left hover:border-red-500 hover:bg-red-50">
+                    <div class="font-medium">Access issue</div>
+                    <div class="text-sm text-gray-500">Could not access property</div>
+                </button>
+            </div>
+            
+            <button onclick="closeUnableToDeliver()" class="w-full text-gray-500 py-3">Cancel</button>
+        </div>
+    </div>
+    
+    <!-- Navigation Modal -->
+    <div id="navigationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-4">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-lg">Navigation</h3>
+                    <button onclick="closeNavigation()" class="text-white/80 hover:text-white">✕</button>
+                </div>
+            </div>
+            <div class="p-4">
+                <div class="bg-blue-50 rounded-xl p-4 mb-4">
+                    <p class="text-sm text-gray-500 mb-1">Navigating to:</p>
+                    <h4 class="font-semibold">78 Green Lane, Leeds LS6 4GH</h4>
+                    <p class="text-blue-600 text-sm mt-1">Mr Robert Davies</p>
+                </div>
+                
+                <div class="bg-gray-100 rounded-xl h-48 flex items-center justify-center mb-4">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">🗺️</div>
+                        <p class="text-gray-500">Satnav view would display here</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=78+Green+Lane+Leeds+LS6+4GH" target="_blank" class="bg-blue-500 text-white py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                        <span>🗺️</span> Google Maps
+                    </a>
+                    <a href="maps://maps.apple.com/?daddr=78+Green+Lane+Leeds+LS6+4GH" class="bg-gray-800 text-white py-3 rounded-xl font-medium flex items-center justify-center gap-2">
+                        <span>🍎</span> Apple Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Branch Portal Functions
+        function showPage(pageName) {
+            document.querySelectorAll('[id^="page-"]').forEach(p => p.classList.add('hidden'));
+            document.getElementById('page-' + pageName).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(n => {
+                n.classList.remove('active', 'text-white');
+                n.classList.add('text-gray-300');
+            });
+            const nav = document.getElementById('nav-' + pageName);
+            if (nav) {
+                nav.classList.add('active', 'text-white');
+                nav.classList.remove('text-gray-300');
+            }
+        }
+        
+        function showDriverModal() {
+            document.getElementById('driverModal').classList.remove('hidden');
+            document.getElementById('driverModal').classList.add('flex');
+        }
+        
+        function closeDriverModal() {
+            document.getElementById('driverModal').classList.add('hidden');
+        }
+        
+        // App Switching
+        function showBranchPortal() {
+            document.getElementById('branchPortal').classList.remove('hidden');
+            document.getElementById('driverApp').classList.remove('active');
+            document.getElementById('btn-branch').classList.remove('bg-slate-600');
+            document.getElementById('btn-branch').classList.add('bg-teal-500');
+            document.getElementById('btn-driver').classList.remove('bg-teal-500');
+            document.getElementById('btn-driver').classList.add('bg-slate-600');
+        }
+        
+        function showDriverApp() {
+            document.getElementById('branchPortal').classList.add('hidden');
+            document.getElementById('driverApp').classList.add('active');
+            document.getElementById('btn-driver').classList.remove('bg-slate-600');
+            document.getElementById('btn-driver').classList.add('bg-teal-500');
+            document.getElementById('btn-branch').classList.remove('bg-teal-500');
+            document.getElementById('btn-branch').classList.add('bg-slate-600');
+        }
+        
+        // Driver App Tab Functions
+        function showDriverTab(tabName) {
+            document.querySelectorAll('.driver-tab-content').forEach(t => t.classList.add('hidden'));
+            document.getElementById('driver-' + tabName).classList.remove('hidden');
+            
+            document.querySelectorAll('.driver-tab').forEach(t => {
+                t.classList.remove('active');
+                t.classList.add('text-gray-500');
+            });
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.getElementById('tab-' + tabName).classList.remove('text-gray-500');
+        }
+        
+        // Delivery Confirmation
+        let photoTaken = false;
+        let selectedDeliveryType = 'patient';
+        
+        function showConfirmDelivery() {
+            document.getElementById('confirmDeliveryModal').classList.remove('hidden');
+            document.getElementById('confirmDeliveryModal').classList.add('flex');
+            photoTaken = false;
+            updateConfirmButton();
+        }
+        
+        function closeConfirmDelivery() {
+            document.getElementById('confirmDeliveryModal').classList.add('hidden');
+        }
+        
+        function selectDeliveryOption(button, type) {
+            document.querySelectorAll('.delivery-option').forEach(b => b.classList.remove('selected'));
+            button.classList.add('selected');
+            selectedDeliveryType = type;
+            
+            const sigReq = document.getElementById('signatureRequired');
+            if (type === 'neighbour') {
+                sigReq.textContent = 'Required for neighbour delivery';
+                sigReq.classList.add('text-red-500');
+            } else {
+                sigReq.textContent = 'Optional for patient delivery';
+                sigReq.classList.remove('text-red-500');
+            }
+        }
+        
+        function takePhoto() {
+            photoTaken = true;
+            const now = new Date();
+            const timestamp = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('photoTimestamp').textContent = '📷 Photo captured at ' + timestamp;
+            document.getElementById('photoTimestamp').classList.remove('hidden');
+            updateConfirmButton();
+        }
+        
+        function updateConfirmButton() {
+            const btn = document.getElementById('confirmDeliveryBtn');
+            if (photoTaken) {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+            }
+        }
+        
+        function confirmDelivery() {
+            alert('✓ Delivery confirmed!\n\nPhoto proof recorded at ' + new Date().toLocaleTimeString());
+            closeConfirmDelivery();
+        }
+        
+        // Unable to Deliver
+        function showUnableToDeliver() {
+            document.getElementById('unableToDeliverModal').classList.remove('hidden');
+            document.getElementById('unableToDeliverModal').classList.add('flex');
+        }
+        
+        function closeUnableToDeliver() {
+            document.getElementById('unableToDeliverModal').classList.add('hidden');
+        }
+        
+        // Navigation
+        function openNavigation() {
+            document.getElementById('navigationModal').classList.remove('hidden');
+            document.getElementById('navigationModal').classList.add('flex');
+        }
+        
+        function closeNavigation() {
+            document.getElementById('navigationModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
